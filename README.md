@@ -1,206 +1,165 @@
-# UPI-Transaction-Analysis
 
-A SQL-based UPI analytics project exploring transaction trends, failure patterns, payment behaviour, and ecosystem performance through a simulated digital payments dataset.
+# UPI Transaction Analysis
 
----
+An end-to-end data analytics project exploring India's UPI payment ecosystem using **Microsoft SQL Server**. Built on 100,000 simulated transactions across 2024–2025, this project demonstrates data warehousing, advanced SQL analysis, business intelligence, and data-driven decision-making.
 
-# Project Overview
+## Live Project
 
-The project simulates a real-world UPI ecosystem consisting of users, banks, bank accounts, Payment Service Providers (PSPs), merchants, transaction records, and failure reasons.
+**[View Interactive Dashboard](https://chhaviikakkar.github.io/UPI-Transaction-Analysis/)**
 
-Using SQL Server, a layered data warehouse was designed to transform raw transactional data into business-ready analytical datasets. The project focuses on identifying transaction trends, evaluating PSP performance, understanding customer behaviour, analysing merchant activity, and generating insights similar to those produced by analytics teams in financial institutions.
+![UPI Transaction Analysis Dashboard](images/dashboard.png)
 
----
+The interactive dashboard includes 14 visualisations covering transaction performance, PSP reliability, customer behaviour, merchant performance, and payment trends.
 
-# Project Highlights
-
-- Built a **Bronze–Silver–Gold** layered Data Warehouse using SQL Server.
-- Analyzed **100,000 simulated UPI transactions** across **2024–2025**.
-- Designed and analyzed **8 relational datasets** representing the UPI ecosystem.
-- Solved **15 real-world business problems** using SQL.
-- Applied advanced SQL concepts including:
-  - Joins
-  - Common Table Expressions (CTEs)
-  - Window Functions
-  - CASE Statements
-  - Aggregate Functions
-  - Ranking Functions
-  - Stored Procedures
-  - Date Functions
-- Generated business insights for customer behaviour, merchant performance, transaction reliability, PSP performance, and payment trends.
+**Dashboard features:**
+- Year, PSP, and transaction-type filters.
+- Interactive charts with cross-filtering.
+- PSP reliability bubble chart.
+- Radar charts for performance comparison.
+- Peak transaction hour heatmap.
+- Transaction success and failure KPIs.
 
 ---
 
-# Business Objective
+## Project Overview
 
-The project aims to answer key business questions related to UPI operations, including:
+The project simulates a real-world UPI ecosystem involving customers, banks, bank accounts, Payment Service Providers (PSPs), merchants, and transactions.
 
-- What is the overall transaction success rate?
+A **Bronze–Silver–Gold data warehouse architecture** was developed in SQL Server to transform raw transactional data into structured analytical datasets.
+
+SQL was used to solve 15 business problems, identify performance trends, and generate actionable insights. Python was then used to prepare the dashboard dataset, which powers an interactive web-based dashboard.
+
+## Project Highlights
+
+- Designed a **three-layer data warehouse** using SQL Server.
+- Analysed **100,000 simulated UPI transactions** across 2024 and 2025.
+- Created and analysed **8 relational datasets** representing the UPI ecosystem.
+- Solved **15 business problems** using SQL.
+- Built an interactive dashboard featuring **14 visualisations**.
+- Applied advanced SQL techniques, including CTEs, window functions, joins, stored procedures, ranking, and aggregations.
+- Translated analytical findings into business recommendations.
+
+## Business Objectives
+
+The analysis focuses on answering key business questions:
+
+- What is the overall transaction success and failure rate?
 - Which PSPs demonstrate better transaction reliability?
-- What are the major reasons behind failed payments?
+- What are the major reasons behind payment failures?
 - How do transaction volumes change over time?
-- Which customer segments contribute the highest business value?
-- Which merchant categories generate the highest revenue?
-- Which cities generate the highest merchant transaction value?
+- Which customer segments contribute the highest transaction value?
+- Which merchant categories generate the most revenue?
+- Which cities contribute the highest merchant transaction value?
 - Which PSP is most preferred for merchant payments?
-- Who are the highest-value customers?
 
----
+## Dataset Design
 
-# Dataset Design
-
-A simulated UPI dataset was created to represent the major entities involved in the digital payments ecosystem.
+The simulated dataset consists of eight relational datasets:
 
 | Dataset | Description |
-|----------|-------------|
-| Users | Customer demographic and registration information |
-| Locations | Standardized city and state mapping |
-| Banks | Banking institution details |
-| Bank Accounts | Relationship between users and banking institutions |
+|---|---|
+| Users | Customer demographics and registration details |
+| Locations | Standardised city and state mapping |
+| Banks | Banking institution information |
+| Bank Accounts | Relationships between users and banks |
 | PSP | UPI application providers |
 | Merchants | Merchant information and categories |
 | Failure Reasons | Classification of transaction failures |
 | Transactions | Core UPI payment records |
 
----
+The data was generated and validated using Microsoft Excel, ensuring consistent primary and foreign keys, valid entity relationships, correct P2P and P2M transaction logic, and appropriate failure reason mapping.
 
-# Data Preparation
+## Data Warehouse Architecture
 
-The dataset was generated and validated using Microsoft Excel to ensure:
-
-- Consistent primary and foreign keys
-- Accurate entity relationships
-- Realistic customer and transaction behaviour
-- Correct P2P and P2M transaction logic
-- Meaningful transaction status distribution
-- Proper failure reason mapping
-
-The validated datasets were then imported into SQL Server for database modelling, transformation, and analytical reporting.
-
----
-
-# Data Architecture
-
-The project follows a layered data warehouse architecture.
+The project follows a layered data warehouse architecture:
 
 ```text
 UPI Database
-
+│
 ├── Bronze Layer
 │   └── Raw CSV ingestion tables
 │
 ├── Silver Layer
-│   └── Data validation and transformation
-│       • Data quality checks
-│       • Standardization
-│       • Relationship validation
+│   └── Data cleaning and transformation
+│       ├── Data quality checks
+│       ├── Standardisation
+│       └── Relationship validation
 │
 └── Gold Layer
-    └── Analytical tables
-        • KPI calculations
-        • Performance summaries
-        • Business insights
+    └── Analytical views
+        ├── KPI calculations
+        ├── Performance summaries
+        └── Business insights
 ```
 
----
+The Gold layer serves as the foundation for analytical queries. A flattened, one-row-per-transaction export was prepared using Python (pandas) to power the interactive dashboard.
 
-# Technologies Used
+**SQL concepts demonstrated:**
 
-- Microsoft SQL Server
-- Microsoft Excel
-- GitHub
-
----
-
-# SQL Concepts Demonstrated
-
-- INNER JOIN
-- LEFT JOIN
+- INNER JOIN and LEFT JOIN
 - Common Table Expressions (CTEs)
-- Window Functions (`RANK`, `LAG` etc.)
-- Aggregate Functions (`SUM`, `COUNT`, `AVG` etc.)
+- Window Functions (`RANK`, `LAG`, etc.)
+- Aggregate Functions (`SUM`, `COUNT`, `AVG`)
 - CASE Statements
-- GROUP BY & HAVING
+- GROUP BY and HAVING
 - Date Functions
-- Ranking & Segmentation
+- Ranking and Customer Segmentation
+- Stored Procedures
 - Business KPI Calculations
-- Data Validation Techniques
+- Data Quality Validation
 
----
+## Key Business Findings
 
-# Key Analysis Areas
+### 1. Transaction Performance
 
-## Transaction Performance
+- Achieved an overall **89.94% transaction success rate**.
+- **7.08% of transactions failed** (7,076 transactions), while 2.98% remained pending.
+- Monthly transaction volume remained relatively stable across 2024 and 2025, averaging approximately 4,000–4,500 transactions.
+- **May 2024** recorded the highest monthly volume with 4,468 transactions.
+- **February 2025** recorded the lowest monthly volume with 3,791 transactions.
+- Average transaction response time was approximately **1.16 seconds**.
 
-- Transaction success and failure analysis
-- Month-over-month transaction trends
-- Peak transaction hours
-- Response time analysis
-
-## PSP Performance
-
-- Transaction distribution across PSPs
-- PSP reliability comparison
-- Failure rate analysis
-- Response time benchmarking
-
-## Banking Analysis
-
-- Bank-wise transaction performance
-- User-bank relationship analysis
-- Transaction reliability
-
-## User & Merchant Behaviour
-
-- Customer segmentation
-- Spending behaviour
-- Merchant category performance
-- Merchant ranking
-- Geographic transaction analysis
-
----
-
-# Business Insights
-
-## Transaction Performance
-
-- Achieved an overall **89.94% transaction success rate**, with only **7.08% failed** and **2.98% pending** transactions.
-- Transaction volume remained **stable throughout 2024 and 2025**, indicating consistent customer adoption.
-- The highest monthly transaction volume occurred in **May 2024**, while **February 2025** recorded the largest month-over-month decline.
-
-## Customer Behaviour
-
-- **Middle-Aged Adults** performed the highest number of UPI transactions.
-- Customer segmentation identified:
-  - **3,783 Low Value customers**
-  - **1,080 Medium Value customers**
-  - **137 High Value customers**
-- Although High Value customers represented only **2.74%** of the customer base, they contributed a significant share of overall transaction value.
-
-## PSP Performance
+### 2. PSP Performance
 
 - **BHIM** processed the highest number of successful transactions.
-- **Google Pay** was the most preferred PSP for Person-to-Merchant (P2M) transactions.
-- **WhatsApp Pay** recorded the fastest average transaction response time.
-- PSP failure rates ranged between **6.71% and 7.33%**, indicating relatively consistent reliability across providers.
+- **Google Pay** was the most preferred PSP for Person-to-Merchant (P2M) payments.
+- **WhatsApp Pay** recorded the fastest average response time.
+- PSP failure rates ranged from **6.71% to 7.33%**, indicating relatively similar reliability across providers.
 
-## Merchant Analysis
+### 3. Customer Behaviour
 
-- **Food & Beverage**, **Grocery**, and **Electronics** generated the highest merchant revenues.
-- **Royal Sweets** ranked as the highest revenue-generating merchant.
-- **Jamshedpur**, **Mumbai**, and **Kanpur** recorded the highest merchant transaction values among all cities.
+- Middle-aged adults performed the highest number of UPI transactions.
+- Customer segmentation identified:
+  - Low Value: 3,783 customers
+  - Medium Value: 1,080 customers
+  - High Value: 137 customers
+- High Value customers represented only **2.74% of the customer base** but contributed approximately **9.6% of successful transaction value**.
 
-## Transaction Reliability
+### 4. Merchant Performance
 
-- The leading causes of transaction failures were:
+- Food & Beverage, Grocery, and Electronics were the highest revenue-generating merchant categories.
+- **Royal Sweets** ranked as the top merchant by revenue.
+- **Jamshedpur, Mumbai, and Kanpur** recorded the highest merchant transaction values.
+
+### 5. Transaction Reliability
+
+- The leading transaction failure reasons were:
   - UPI Service Unavailable
   - Account Blocked
   - Transaction Declined by Bank
-- Approximately **95% of failed transactions** occurred on mobile devices, reflecting the dominant use of mobile-based UPI payments.
+- Approximately **95% of failed transactions occurred on mobile devices**, reflecting the dominant role of mobile-based UPI payments.
 
----
+## Business Recommendations
 
-# Data Quality Checks
+Based on the analytical findings, the following actions could improve payment reliability and business performance:
+
+1. **Prioritise service availability:** Investigate UPI Service Unavailable failures by PSP and transaction time to identify operational bottlenecks.
+2. **Establish PSP performance monitoring:** Track failure rates against a baseline and investigate significant deviations rather than overemphasising small differences between providers.
+3. **Improve failure communication:** Provide clearer error messages and retry guidance for account-related and bank-declined transactions.
+4. **Protect high-value merchant segments:** Prioritise payment reliability for Food & Beverage, Grocery, and Electronics merchants in leading transaction cities.
+5. **Expand customer engagement:** Focus on increasing transaction activity among Low and Medium Value customers instead of relying primarily on a small high-value segment.
+
+## Data Quality Checks
 
 The project includes validation checks for:
 
@@ -209,20 +168,22 @@ The project includes validation checks for:
 - Transaction type consistency
 - Failure reason mapping
 - Null value handling
-- Response time categorization
+- Response time categorisation
 
----
+## Project Limitations
 
-# Project Goal
+- The dataset is simulated and may not reflect real-world UPI behaviour, including festival-driven demand and actual transaction peaks.
+- PSP failure rate differences are relatively small, so provider rankings should be interpreted cautiously.
+- Some users do not have linked bank account records, limiting the coverage of bank-level analysis.
+- The dashboard represents a static snapshot and does not automatically refresh when the source data changes.
 
-The goal of this project is to demonstrate how SQL and analytical thinking can be applied to understand large-scale digital payment systems and generate meaningful business insights that support operational monitoring, customer behaviour analysis, transaction reliability assessment, merchant performance evaluation, and data-driven decision-making.
 
-The project showcases practical SQL skills while solving real-world business problems commonly encountered in banking, fintech, and digital payments analytics.
+## Future Enhancements
 
----
+- Publish an additional Tableau Public dashboard.
+- Introduce fraud detection and customer churn analysis.
+- Develop predictive models for transaction trends and customer segmentation.
+- Incorporate real-world transaction data where available.
+- Automate dashboard data refreshes.
 
-# Future Enhancements
 
-- Build an interactive Power BI dashboard using the analytical tables.
-- Expand the dataset to include fraud detection and customer churn analysis.
-- Integrate Python for predictive analytics and advanced customer segmentation.
